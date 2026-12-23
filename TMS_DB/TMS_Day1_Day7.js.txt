@@ -1,0 +1,38 @@
+
+// Select database
+use("TMS_DB");
+
+// Update Amit's course
+db.learner_feedback.updateOne(
+    {learner_id: 101},
+    {$set: {course: "Python"}}
+);
+
+// Update Neha's course
+db.learner_feedback.updateOne(
+    {learner_id: 104},
+    {$set: {course: "Java"}}
+);
+
+// Display all feedback records
+db.learner_feedback.find();
+
+// 1. Find feedback with rating 5
+db.learner_feedback.aggregate([
+    {$match: {rating: 5}}
+]);
+
+// 2. Calculate average rating for each course
+db.learner_feedback.aggregate([
+    {$group: {_id: "$course", avg_rating: {$avg: "$rating"}}}
+]);
+
+// 3. Sort feedback by rating in descending order
+db.learner_feedback.aggregate([
+    {$sort: {rating: -1}}
+]);
+
+// 4. Display learner name, course and rating
+db.learner_feedback.aggregate([
+    {$project: {_id: 0, learner_name: 1, course: 1, rating: 1}}
+]);
